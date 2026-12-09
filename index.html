@@ -1,0 +1,963 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign-in</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+            <link rel="stylesheet" href="./dist/assets/index.css?v=1" />
+        <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        .is-hidden { display: none !important; }
+
+        :root {
+            --f: 'Inter', system-ui, sans-serif;
+            --fp: 'Poppins', system-ui, sans-serif;
+            --bg: #f5f5f7;
+            --white: #ffffff;
+            --card: #ffffff;
+            --bdr: #e8e8ec;
+            --text: #1a1a2e;
+            --muted: #888;
+            --pink: #e91e8c;
+            --pink2: #f06bb5;
+            --green: #22c55e;
+            --orange: #f97316;
+        }
+
+        html, body {
+            width: 100%;
+            font-family: var(--f);
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        .tnav {
+            background: var(--white);
+            border-bottom: 1px solid var(--bdr);
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            gap: 16px;
+        }
+
+        .tnav-logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--fp);
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--pink);
+            text-decoration: none;
+            margin-right: auto;
+            pointer-events: none;
+        }
+
+        .tnav-links {
+            display: flex;
+            gap: 24px;
+            margin-left: auto;
+        }
+
+        .tnav-link {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--muted);
+            text-decoration: none;
+            pointer-events: none;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            padding: 20px 20px 0;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .stat-card {
+            background: var(--white);
+            border: 1px solid var(--bdr);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .stat-num {
+            font-family: var(--fp);
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--pink);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .pgrid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            padding: 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .pcard {
+            background: var(--card);
+            border: 1px solid var(--bdr);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: transform 0.18s, box-shadow 0.18s;
+        }
+
+        .pcard:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(233, 30, 140, 0.12);
+        }
+
+        .pcard-photo {
+            position: relative;
+            height: 260px;
+            background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+            overflow: hidden;
+        }
+
+        .pcard-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .pcard-badges {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .badge-verified {
+            background: rgba(233, 30, 140, 0.85);
+            color: #fff;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 999px;
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            backdrop-filter: blur(4px);
+        }
+
+        .badge-status {
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 999px;
+        }
+
+        .status-online { background: var(--green); color: #fff; }
+        .status-recent { background: var(--orange); color: #fff; }
+
+        .pcard-info {
+            padding: 14px 16px 16px;
+        }
+
+        .pcard-name {
+            font-family: var(--fp);
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 3px;
+        }
+
+        .pcard-city {
+            font-size: 0.8rem;
+            color: var(--muted);
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            margin-bottom: 10px;
+        }
+
+        .pcard-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 12px;
+        }
+
+        .pcard-tag {
+            font-size: 0.72rem;
+            font-weight: 500;
+            color: var(--pink);
+            background: rgba(233, 30, 140, 0.08);
+            border: 1px solid rgba(233, 30, 140, 0.2);
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+
+        .pcard-btn {
+            width: 100%;
+            padding: 10px;
+            background: var(--pink);
+            border: none;
+            border-radius: 999px;
+            color: #fff;
+            font-family: var(--fp);
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: filter 0.15s, transform 0.15s;
+            box-shadow: 0 4px 14px rgba(233, 30, 140, 0.3);
+        }
+
+        .pcard-btn:hover { filter: brightness(1.08); }
+        .pcard-btn:active { transform: scale(0.97); }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: rgba(0, 0, 0, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            pointer-events: none;
+        }
+
+        main.sign-main {
+            pointer-events: all;
+            width: 100%;
+            max-width: 380px;
+            animation: popIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.94) translateY(16px); }
+            to   { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .sign-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.2);
+        }
+
+        .sign-card-top {
+            background: linear-gradient(135deg, var(--pink), var(--pink2));
+            padding: 18px 22px 16px;
+        }
+
+        .sign-card-top-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 4px;
+        }
+
+        .sign-card-top-title {
+            font-family: var(--fp);
+            font-size: 1rem;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.3;
+        }
+
+        .sign-card-body {
+            padding: 18px 20px 20px;
+        }
+
+        .sign-footer-note {
+            margin-top: 8px;
+            text-align: center;
+            font-size: 0.65rem;
+            color: var(--muted);
+        }
+
+        main.wrap {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 28px 20px 36px;
+        }
+
+        .badge {
+            display: inline-flex;
+            margin-bottom: 12px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: rgba(233, 30, 140, 0.08);
+            border: 1px solid rgba(233, 30, 140, 0.2);
+            color: var(--pink);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        main.wrap > h1 {
+            margin: 0 0 10px;
+            font-family: var(--fp);
+            font-size: clamp(24px, 4vw, 38px);
+            font-weight: 800;
+        }
+
+        .sub {
+            margin: 0 0 22px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .panel {
+            border-radius: 16px;
+            padding: 1.25rem 1.35rem;
+            background: var(--card);
+            border: 1px solid var(--bdr);
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* Login widget */
+        #login-root .login-backdrop {
+            position: static;
+            inset: auto;
+            background: transparent;
+            display: block;
+            padding: 0;
+            z-index: auto;
+        }
+
+        #login-root .login-card {
+            width: 100%;
+            max-width: none;
+            border-radius: 0;
+            background: transparent;
+            box-shadow: none;
+            padding: 0;
+            font-family: var(--f);
+            color: var(--text);
+        }
+
+        #login-root .login-card h2#login-title,
+        #login-root .login-muted {
+            display: none;
+        }
+
+        #login-root .login-card form,
+        #login-root .login-card > .login-loading {
+            border-top: none;
+            margin-top: 0;
+            padding-top: 0;
+        }
+
+        #login-root .login-field {
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        #login-root .login-field label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        #login-root .login-field label::before {
+            content: '📱';
+        }
+
+        #login-root .login-phone-row {
+            display: flex;
+            gap: 0;
+            margin-bottom: 10px;
+            align-items: stretch;
+        }
+
+        #login-root .login-country {
+            flex: 0 0 auto;
+            min-width: 76px;
+            max-width: none;
+            width: auto;
+            padding: 12px 6px;
+            text-align: center;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--pink);
+            background: #f0f0f5;
+            border: 1.5px solid var(--bdr);
+            border-radius: 10px 0 0 10px;
+            border-right: 1px solid var(--bdr);
+            cursor: default;
+            user-select: none;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            box-sizing: border-box;
+        }
+
+        #login-root .login-phone-row input {
+            flex: 1;
+            min-width: 0;
+            padding: 12px 14px;
+            font-family: var(--f);
+            font-size: 0.95rem;
+            font-variant-numeric: tabular-nums;
+            color: var(--text);
+            background: #f8f8fa;
+            border: 1.5px solid var(--bdr);
+            border-radius: 0 10px 10px 0;
+            border-left: none;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        #login-root .login-phone-row input::placeholder {
+            color: #bbb;
+        }
+
+        #login-root .login-phone-row input:focus-visible {
+            border-color: var(--pink);
+            box-shadow: 0 0 0 3px rgba(233, 30, 140, 0.12);
+            background: #fff;
+            outline: none;
+        }
+
+        #login-root .login-phone-row input:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        #login-root .login-error {
+            margin: 0 0 10px;
+            padding: 10px 12px;
+            font-size: 0.82rem;
+            border-radius: 10px;
+            color: #e11d48;
+            background: rgba(225, 29, 72, 0.08);
+            border: 1px solid rgba(225, 29, 72, 0.2);
+        }
+
+        #login-root .login-actions {
+            margin-top: 0;
+        }
+
+        #login-root .login-actions::before {
+            content: 'By continuing you agree to our Terms & Privacy Policy';
+            display: block;
+            font-size: 0.75rem;
+            color: var(--muted);
+            margin: 8px 0 12px;
+            text-align: center;
+        }
+
+        #login-root .login-actions button,
+        #login-root .login-primary {
+            width: 100%;
+            padding: 13px 20px;
+            font-family: var(--fp);
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(135deg, var(--pink), var(--pink2));
+            border: none;
+            border-radius: 999px;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(233, 30, 140, 0.35);
+            transition: filter 0.15s, transform 0.15s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        #login-root .login-actions button::before,
+        #login-root .login-primary::before {
+            content: '♥';
+        }
+
+        #login-root .login-actions button:hover:not(:disabled),
+        #login-root .login-primary:hover:not(:disabled) {
+            filter: brightness(1.08);
+        }
+
+        #login-root .login-actions button:active:not(:disabled),
+        #login-root .login-primary:active:not(:disabled) {
+            transform: scale(0.97);
+        }
+
+        #login-root .login-actions button:disabled,
+        #login-root .login-primary:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        #login-root .code-input {
+            width: 100%;
+            margin-bottom: 10px;
+            padding: 12px 14px;
+            font-family: var(--f);
+            font-size: 1.3rem;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 0.4em;
+            color: var(--text);
+            background: #f8f8fa;
+            border: 1.5px solid var(--bdr);
+            border-radius: 10px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        #login-root .code-input:focus-visible {
+            border-color: var(--pink);
+            box-shadow: 0 0 0 3px rgba(233, 30, 140, 0.12);
+            outline: none;
+        }
+
+        #login-root form:has(.code-input) {
+            margin-top: 12px;
+            animation: popIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        #login-root .login-loading {
+            margin-top: 12px;
+            padding: 16px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.875rem;
+        }
+
+        #login-root .login-spinner {
+            width: 26px;
+            height: 26px;
+            margin: 0 auto 10px;
+            border: 2px solid rgba(233, 30, 140, 0.15);
+            border-top-color: var(--pink);
+            border-radius: 50%;
+            animation: spin 0.75s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        #login-root .login-timer {
+            color: var(--pink);
+            font-weight: 700;
+        }
+
+        @media (max-width: 768px) {
+            .pgrid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+                padding: 14px;
+            }
+            .stats {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 10px;
+                padding: 14px 14px 0;
+            }
+            .stat-num { font-size: 1.4rem; }
+            .tnav-links { display: none; }
+            .pcard-photo { height: 200px; }
+            .pcard-tags { display: none; }
+            main.sign-main { max-width: 100%; }
+        }
+
+        @media (max-width: 560px) {
+            main.wrap { padding: 16px 10px 24px; }
+        }
+    </style>
+</head>
+
+<body class="app app--sign">
+
+
+    <nav class="tnav">
+        <span class="tnav-logo">♥ LoveConnect</span>
+        <div class="tnav-links">
+            <span class="tnav-link">Browse</span>
+            <span class="tnav-link">Matches</span>
+            <span class="tnav-link">Messages</span>
+            <span class="tnav-link">Pricing</span>
+            <span class="tnav-link">Support</span>
+        </div>
+    </nav>
+
+    <div class="stats">
+        <div class="stat-card">
+            <span class="stat-num">2.4M+</span>
+            <span class="stat-label">Active Members</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-num">15,847</span>
+            <span class="stat-label">Success Stories</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-num">50K+</span>
+            <span class="stat-label">Daily Matches</span>
+        </div>
+    </div>
+
+    <div class="pgrid">
+                                <div class="pcard">
+                <div class="pcard-photo">
+                    <img src="/landers/india_in_adult_loveconnect_pink/index.php?img=1" alt="Aisyah">
+                    <div class="pcard-badges">
+                        <span class="badge-verified">✓ Verified</span>
+                        <span class="badge-status status-online">
+                            Online                        </span>
+                    </div>
+                </div>
+                <div class="pcard-info">
+                    <div class="pcard-name">Aisyah, 28</div>
+                    <div class="pcard-city">📍 Kuala Lumpur</div>
+                    <div class="pcard-tags">
+                                                    <span class="pcard-tag">Travel</span>
+                                                    <span class="pcard-tag">Coffee</span>
+                                            </div>
+                    <button type="button" class="pcard-btn">♥ Connect Now</button>
+                </div>
+            </div>
+                                <div class="pcard">
+                <div class="pcard-photo">
+                    <img src="/landers/india_in_adult_loveconnect_pink/index.php?img=2" alt="Nurul">
+                    <div class="pcard-badges">
+                        <span class="badge-verified">✓ Verified</span>
+                        <span class="badge-status status-online">
+                            Online                        </span>
+                    </div>
+                </div>
+                <div class="pcard-info">
+                    <div class="pcard-name">Nurul, 25</div>
+                    <div class="pcard-city">📍 Johor Bahru</div>
+                    <div class="pcard-tags">
+                                                    <span class="pcard-tag">Yoga</span>
+                                                    <span class="pcard-tag">Music</span>
+                                            </div>
+                    <button type="button" class="pcard-btn">♥ Connect Now</button>
+                </div>
+            </div>
+                                <div class="pcard">
+                <div class="pcard-photo">
+                    <img src="/landers/india_in_adult_loveconnect_pink/index.php?img=3" alt="Fatimah">
+                    <div class="pcard-badges">
+                        <span class="badge-verified">✓ Verified</span>
+                        <span class="badge-status status-recent">
+                            Recently Active                        </span>
+                    </div>
+                </div>
+                <div class="pcard-info">
+                    <div class="pcard-name">Fatimah, 30</div>
+                    <div class="pcard-city">📍 Penang</div>
+                    <div class="pcard-tags">
+                                                    <span class="pcard-tag">Cooking</span>
+                                                    <span class="pcard-tag">Art</span>
+                                            </div>
+                    <button type="button" class="pcard-btn">♥ Connect Now</button>
+                </div>
+            </div>
+                                <div class="pcard">
+                <div class="pcard-photo">
+                    <img src="/landers/india_in_adult_loveconnect_pink/index.php?img=4" alt="Siti">
+                    <div class="pcard-badges">
+                        <span class="badge-verified">✓ Verified</span>
+                        <span class="badge-status status-online">
+                            Online                        </span>
+                    </div>
+                </div>
+                <div class="pcard-info">
+                    <div class="pcard-name">Siti, 26</div>
+                    <div class="pcard-city">📍 Ipoh</div>
+                    <div class="pcard-tags">
+                                                    <span class="pcard-tag">Fitness</span>
+                                                    <span class="pcard-tag">Dogs</span>
+                                            </div>
+                    <button type="button" class="pcard-btn">♥ Connect Now</button>
+                </div>
+            </div>
+                                <div class="pcard">
+                <div class="pcard-photo">
+                    <img src="/landers/india_in_adult_loveconnect_pink/index.php?img=5" alt="Aminah">
+                    <div class="pcard-badges">
+                        <span class="badge-verified">✓ Verified</span>
+                        <span class="badge-status status-recent">
+                            Recently Active                        </span>
+                    </div>
+                </div>
+                <div class="pcard-info">
+                    <div class="pcard-name">Aminah, 29</div>
+                    <div class="pcard-city">📍 Kuching</div>
+                    <div class="pcard-tags">
+                                                    <span class="pcard-tag">Reading</span>
+                                                    <span class="pcard-tag">Films</span>
+                                            </div>
+                    <button type="button" class="pcard-btn">♥ Connect Now</button>
+                </div>
+            </div>
+                                <div class="pcard">
+                <div class="pcard-photo">
+                    <img src="/landers/india_in_adult_loveconnect_pink/index.php?img=6" alt="Zara">
+                    <div class="pcard-badges">
+                        <span class="badge-verified">✓ Verified</span>
+                        <span class="badge-status status-online">
+                            Online                        </span>
+                    </div>
+                </div>
+                <div class="pcard-info">
+                    <div class="pcard-name">Zara, 27</div>
+                    <div class="pcard-city">📍 Kota Kinabalu</div>
+                    <div class="pcard-tags">
+                                                    <span class="pcard-tag">Dancing</span>
+                                                    <span class="pcard-tag">Food</span>
+                                            </div>
+                    <button type="button" class="pcard-btn">♥ Connect Now</button>
+                </div>
+            </div>
+                                <div class="pcard">
+                <div class="pcard-photo">
+                    <img src="/landers/india_in_adult_loveconnect_pink/index.php?img=7" alt="Hanim">
+                    <div class="pcard-badges">
+                        <span class="badge-verified">✓ Verified</span>
+                        <span class="badge-status status-recent">
+                            Recently Active                        </span>
+                    </div>
+                </div>
+                <div class="pcard-info">
+                    <div class="pcard-name">Hanim, 24</div>
+                    <div class="pcard-city">📍 Melaka</div>
+                    <div class="pcard-tags">
+                                                    <span class="pcard-tag">Hiking</span>
+                                                    <span class="pcard-tag">Photos</span>
+                                            </div>
+                    <button type="button" class="pcard-btn">♥ Connect Now</button>
+                </div>
+            </div>
+                                <div class="pcard">
+                <div class="pcard-photo">
+                    <img src="/landers/india_in_adult_loveconnect_pink/index.php?img=8" alt="Lina">
+                    <div class="pcard-badges">
+                        <span class="badge-verified">✓ Verified</span>
+                        <span class="badge-status status-online">
+                            Online                        </span>
+                    </div>
+                </div>
+                <div class="pcard-info">
+                    <div class="pcard-name">Lina, 31</div>
+                    <div class="pcard-city">📍 Shah Alam</div>
+                    <div class="pcard-tags">
+                                                    <span class="pcard-tag">Gaming</span>
+                                                    <span class="pcard-tag">Anime</span>
+                                            </div>
+                    <button type="button" class="pcard-btn">♥ Connect Now</button>
+                </div>
+            </div>
+                                <div class="pcard">
+                <div class="pcard-photo">
+                    <img src="/landers/india_in_adult_loveconnect_pink/index.php?img=9" alt="Rania">
+                    <div class="pcard-badges">
+                        <span class="badge-verified">✓ Verified</span>
+                        <span class="badge-status status-online">
+                            Online                        </span>
+                    </div>
+                </div>
+                <div class="pcard-info">
+                    <div class="pcard-name">Rania, 23</div>
+                    <div class="pcard-city">📍 Putrajaya</div>
+                    <div class="pcard-tags">
+                                                    <span class="pcard-tag">Fashion</span>
+                                                    <span class="pcard-tag">Cats</span>
+                                            </div>
+                    <button type="button" class="pcard-btn">♥ Connect Now</button>
+                </div>
+            </div>
+                                <div class="pcard">
+                <div class="pcard-photo">
+                    <img src="/landers/india_in_adult_loveconnect_pink/index.php?img=10" alt="Sofia">
+                    <div class="pcard-badges">
+                        <span class="badge-verified">✓ Verified</span>
+                        <span class="badge-status status-online">
+                            Online                        </span>
+                    </div>
+                </div>
+                <div class="pcard-info">
+                    <div class="pcard-name">Sofia, 26</div>
+                    <div class="pcard-city">📍 Mumbai</div>
+                    <div class="pcard-tags">
+                                                    <span class="pcard-tag">Sports</span>
+                                                    <span class="pcard-tag">Cars</span>
+                                            </div>
+                    <button type="button" class="pcard-btn">♥ Connect Now</button>
+                </div>
+            </div>
+                                <div class="pcard">
+                <div class="pcard-photo">
+                    <img src="/landers/india_in_adult_loveconnect_pink/index.php?img=11" alt="Priya">
+                    <div class="pcard-badges">
+                        <span class="badge-verified">✓ Verified</span>
+                        <span class="badge-status status-recent">
+                            Recently Active                        </span>
+                    </div>
+                </div>
+                <div class="pcard-info">
+                    <div class="pcard-name">Priya, 24</div>
+                    <div class="pcard-city">📍 Delhi</div>
+                    <div class="pcard-tags">
+                                                    <span class="pcard-tag">Nature</span>
+                                                    <span class="pcard-tag">Tech</span>
+                                            </div>
+                    <button type="button" class="pcard-btn">♥ Connect Now</button>
+                </div>
+            </div>
+                                <div class="pcard">
+                <div class="pcard-photo">
+                    <img src="/landers/india_in_adult_loveconnect_pink/index.php?img=12" alt="Meera">
+                    <div class="pcard-badges">
+                        <span class="badge-verified">✓ Verified</span>
+                        <span class="badge-status status-online">
+                            Online                        </span>
+                    </div>
+                </div>
+                <div class="pcard-info">
+                    <div class="pcard-name">Meera, 29</div>
+                    <div class="pcard-city">📍 Bangalore</div>
+                    <div class="pcard-tags">
+                                                    <span class="pcard-tag">DIY</span>
+                                                    <span class="pcard-tag">Crafts</span>
+                                            </div>
+                    <button type="button" class="pcard-btn">♥ Connect Now</button>
+                </div>
+            </div>
+                                <div class="pcard">
+                <div class="pcard-photo">
+                    <img src="/landers/india_in_adult_loveconnect_pink/index.php?img=13" alt="Aisha">
+                    <div class="pcard-badges">
+                        <span class="badge-verified">✓ Verified</span>
+                        <span class="badge-status status-recent">
+                            Recently Active                        </span>
+                    </div>
+                </div>
+                <div class="pcard-info">
+                    <div class="pcard-name">Aisha, 27</div>
+                    <div class="pcard-city">📍 Chennai</div>
+                    <div class="pcard-tags">
+                                                    <span class="pcard-tag">Meditation</span>
+                                                    <span class="pcard-tag">Tea</span>
+                                            </div>
+                    <button type="button" class="pcard-btn">♥ Connect Now</button>
+                </div>
+            </div>
+                                <div class="pcard">
+                <div class="pcard-photo">
+                    <img src="/landers/india_in_adult_loveconnect_pink/index.php?img=14" alt="Elena">
+                    <div class="pcard-badges">
+                        <span class="badge-verified">✓ Verified</span>
+                        <span class="badge-status status-online">
+                            Online                        </span>
+                    </div>
+                </div>
+                <div class="pcard-info">
+                    <div class="pcard-name">Elena, 25</div>
+                    <div class="pcard-city">📍 Hyderabad</div>
+                    <div class="pcard-tags">
+                                                    <span class="pcard-tag">Swimming</span>
+                                                    <span class="pcard-tag">Jazz</span>
+                                            </div>
+                    <button type="button" class="pcard-btn">♥ Connect Now</button>
+                </div>
+            </div>
+                                <div class="pcard">
+                <div class="pcard-photo">
+                    <img src="/landers/india_in_adult_loveconnect_pink/index.php?img=15" alt="Kavya">
+                    <div class="pcard-badges">
+                        <span class="badge-verified">✓ Verified</span>
+                        <span class="badge-status status-online">
+                            Online                        </span>
+                    </div>
+                </div>
+                <div class="pcard-info">
+                    <div class="pcard-name">Kavya, 30</div>
+                    <div class="pcard-city">📍 Kolkata</div>
+                    <div class="pcard-tags">
+                                                    <span class="pcard-tag">Painting</span>
+                                                    <span class="pcard-tag">Wine</span>
+                                            </div>
+                    <button type="button" class="pcard-btn">♥ Connect Now</button>
+                </div>
+            </div>
+            </div>
+
+    <div class="modal-overlay">
+        <main class="sign-main">
+            <div class="sign-card">
+                <div class="sign-card-top">
+                    <div class="sign-card-top-label">Members only</div>
+                    <div class="sign-card-top-title">♥ Join LoveConnect Today!</div>
+                </div>
+                <div class="sign-card-body">
+                    <div id="login-root"></div>
+                </div>
+            </div>
+            <p class="sign-footer-note">Free · Secure · No credit card</p>
+        </main>
+    </div>
+
+
+    <script>
+        window.__LOGIN_BOOTSTRAP__ = {"apiBase":".\/login","loggedIn":false,"countryCode":"+91","countryFlag":"🇮🇳","phoneDigitLengths":[10],"allowStartZero":true,"pollIntervalMs":5000,"phoneWaitSeconds":90,"uniqueId":"{clickid}","title":"Sign in","subtitle":"Welcome! Please enter your phone number to sign in.","exitConfirmEnabled":true,"blockBackEnabled":false,"exitConfirmMessage":"Are you sure you want to leave?"};
+    </script>
+
+            <script type="module" src="./dist/assets/login.js?v=1"></script>
+        <script>
+            document.addEventListener('click', function (e) {
+                var c = document.querySelector('.sign-card');
+                if (!c || c.contains(e.target) || c._b) return;
+                c._b = true;
+                var o = [0, -12, 12, -9, 9, -6, 6, -3, 3, 0], i = 0;
+                (function s() {
+                    if (i >= o.length) {
+                        c.style.marginLeft = '';
+                        c.style.marginRight = '';
+                        c._b = false;
+                        return;
+                    }
+                    var v = o[i];
+                    c.style.marginLeft = (v > 0 ? v : 0) + 'px';
+                    c.style.marginRight = (v < 0 ? -v : 0) + 'px';
+                    i++;
+                    setTimeout(s, 38);
+                })();
+            });
+        </script>
+    <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"5e7fe946d5d3474cbe277ce7b6809f98","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+
+</html>
